@@ -1,0 +1,254 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --cream: #FAF8F5;
+  --cream-dark: #F2EEE8;
+  --indigo: #4338CA;
+  --indigo-dark: #3730A3;
+  --coral: #F97316;
+  --coral-dark: #EA580C;
+  --charcoal: #1E293B;
+  --charcoal-light: #475569;
+  --sage: #84A98C;
+  --sage-dark: #52796F;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--cream);
+  color: var(--charcoal);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-serif-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* ── Scroll-linked hero blur ── */
+@keyframes heroScrollBlur {
+  0% {
+    filter: blur(0px) brightness(1);
+    transform: scale(1);
+  }
+  100% {
+    filter: blur(14px) brightness(0.55);
+    transform: scale(1.06);
+  }
+}
+
+/* ── Reveal animations ── */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+  }
+}
+
+@keyframes fadeSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0px);
+  }
+}
+
+@keyframes fadeSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0px);
+  }
+}
+
+@keyframes fadeScale {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* ── Animate on scroll ── */
+.aos-item {
+  opacity: 0;
+}
+.aos-item.is-visible {
+  opacity: 1;
+}
+.aos-item[data-anim="slide-up"].is-visible {
+  animation: fadeSlideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.aos-item[data-anim="slide-left"].is-visible {
+  animation: fadeSlideLeft 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.aos-item[data-anim="slide-right"].is-visible {
+  animation: fadeSlideRight 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.aos-item[data-anim="scale"].is-visible {
+  animation: fadeScale 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.aos-delay-100.is-visible { animation-delay: 0.1s !important; }
+.aos-delay-200.is-visible { animation-delay: 0.2s !important; }
+.aos-delay-300.is-visible { animation-delay: 0.3s !important; }
+.aos-delay-400.is-visible { animation-delay: 0.4s !important; }
+.aos-delay-500.is-visible { animation-delay: 0.5s !important; }
+
+/* ── Hover lift ── */
+.hover-lift {
+  transition: transform 0.6s cubic-bezier(0.2, 1, 0.3, 1), box-shadow 0.6s cubic-bezier(0.2, 1, 0.3, 1);
+}
+.hover-lift:hover {
+  transform: translateY(-10px) scale(1.01);
+  box-shadow: 0 32px 64px rgba(30, 41, 59, 0.12);
+}
+
+/* ── Glass card ── */
+.glass-card {
+  background: rgba(250, 248, 245, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(67, 56, 202, 0.12);
+}
+
+/* ── Image reveal mask ── */
+.img-reveal {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.4s cubic-bezier(0.77, 0, 0.175, 1);
+}
+.img-reveal.revealed {
+  clip-path: inset(0 0% 0 0);
+}
+
+/* ── Marquee ── */
+.marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marqueeScroll 30s linear infinite;
+}
+
+/* ── Sensor badge ── */
+.sensor-dot {
+  animation: pulseGlow 2.4s ease-in-out infinite;
+}
+
+/* ── Sticky quiz bar ── */
+.sticky-quiz {
+  transform: translateY(100%);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sticky-quiz.visible {
+  transform: translateY(0);
+}
+
+/* ── Product card ── */
+.product-card {
+  transition: transform 0.5s cubic-bezier(0.2, 1, 0.3, 1), box-shadow 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+}
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 40px 80px rgba(30, 41, 59, 0.10);
+}
+
+/* ── Nav scroll effect ── */
+.nav-scrolled {
+  background: rgba(250, 248, 245, 0.92) !important;
+  backdrop-filter: blur(20px) !important;
+  box-shadow: 0 1px 0 rgba(67, 56, 202, 0.15);
+}
+
+/* ── Indigo button ── */
+.btn-primary {
+  background-color: var(--indigo);
+  color: white;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.btn-primary:hover {
+  background-color: var(--indigo-dark);
+  transform: translateY(-1px);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* ── Coral button ── */
+.btn-accent {
+  background-color: var(--coral);
+  color: white;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.btn-accent:hover {
+  background-color: var(--coral-dark);
+  transform: translateY(-1px);
+}
+.btn-accent:active {
+  transform: translateY(0);
+}
+
+/* ── Outline button ── */
+.btn-outline {
+  border: 1.5px solid rgba(30, 41, 59, 0.25);
+  color: var(--charcoal);
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+.btn-outline:hover {
+  border-color: var(--indigo);
+  background-color: rgba(67, 56, 202, 0.05);
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--sage); border-radius: 3px; }
